@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sq"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main}, 'register')}">
+<head>
+    <title>Regjistrohu</title>
+</head>
+<body>
+<main class="site-main">
+    <div class="page-head">
+        <h1 class="page-title">Regjistrohu</h1>
+    </div>
+
+    <div class="panel" style="max-width: 480px">
+        <!-- th:action shton vetë fushën e fshehur _csrf -->
+        <form class="form" th:action="@{/register}" th:object="${user}" method="post">
+            <div class="field" th:classappend="${#fields.hasErrors('username')} ? 'has-error'">
+                <label class="field__label" for="username">Emri</label>
+                <input class="input" th:field="*{username}" autofocus
+                       aria-describedby="username-err"
+                       th:attr="aria-invalid=${#fields.hasErrors('username')}">
+                <span class="field__error" id="username-err" th:if="${#fields.hasErrors('username')}">
+                    <svg th:replace="~{fragments :: icon('alert')}"></svg>
+                    <span th:errors="*{username}">Gabim</span>
+                </span>
+            </div>
+
+            <div class="field" th:classappend="${#fields.hasErrors('password')} ? 'has-error'">
+                <label class="field__label" for="password">Fjalëkalimi</label>
+                <input class="input" type="password" th:field="*{password}"
+                       aria-describedby="password-help password-err"
+                       th:attr="aria-invalid=${#fields.hasErrors('password')}">
+                <span class="field__help" id="password-help">8 deri 64 shenja.</span>
+                <span class="field__error" id="password-err" th:if="${#fields.hasErrors('password')}">
+                    <svg th:replace="~{fragments :: icon('alert')}"></svg>
+                    <span th:errors="*{password}">Gabim</span>
+                </span>
+            </div>
+
+            <div class="form__actions">
+                <button class="btn btn--primary" type="submit">Regjistrohu</button>
+                <a class="btn btn--secondary" th:href="@{/login}">Kam llogari</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

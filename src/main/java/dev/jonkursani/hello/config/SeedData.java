@@ -1,11 +1,14 @@
 package dev.jonkursani.hello.config;
 
+import dev.jonkursani.hello.domain.AppUser;
 import dev.jonkursani.hello.domain.Author;
 import dev.jonkursani.hello.domain.Tag;
+import dev.jonkursani.hello.repository.AppUserRepository;
 import dev.jonkursani.hello.repository.AuthorRepository;
 import dev.jonkursani.hello.repository.TagRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,6 +16,8 @@ import org.springframework.stereotype.Component;
 public class SeedData implements CommandLineRunner {
     private final AuthorRepository authorRepository;
     private final TagRepository tagRepository;
+    private final PasswordEncoder encoder;
+    private final AppUserRepository users;
 
     @Override
     public void run(String... args) throws Exception {
@@ -36,5 +41,31 @@ public class SeedData implements CommandLineRunner {
                 tagRepository.save(tag);
             }
         }
+
+        // 4. përdoruesit: secili veç, nëse s'ekziston
+        addUser("arta", "arta123");
+        addUser("besi", "besi123");
+    }
+
+    private void addUser(String username, String password) {
+        // kontrolli për secilin, jo për tabelën
+        if (users.existsByUsername(username)) {
+            return;
+        }
+
+//        var user = new AppUser();
+//        user.setUsername(username);
+//        // 5. në databazë shkon hash-i, jo "arta123"
+//        user.setPassword(encoder.encode(password));
+//        user.setRole("USER");
+
+        // Builder
+        var user = AppUser.builder()
+                .username(username)
+                .password(encoder.encode(password))
+                .role("USER")
+                .build();
+
+        users.save(user);
     }
 }

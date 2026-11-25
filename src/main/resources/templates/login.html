@@ -20,6 +20,10 @@
             <svg th:replace="~{fragments :: icon('check')}"></svg>
             <span>Dolët nga llogaria</span>
         </div>
+        <div class="flash flash--success" role="status" th:if="${param.registered}">
+            <svg th:replace="~{fragments :: icon('check')}"></svg>
+            <span>Llogaria u krijua. Tani hyni.</span>
+        </div>
 
         <!-- th:action shton vetë fushën e fshehur _csrf -->
         <form class="form" th:action="@{/login}" method="post">
@@ -35,6 +39,7 @@
                 <button class="btn btn--primary" type="submit">Hyr</button>
             </div>
         </form>
+        <p>S'keni llogari? <a th:href="@{/register}">Regjistrohuni</a></p>
     </div>
 </main>
 </body>
