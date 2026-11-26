@@ -9,6 +9,7 @@ import dev.jonkursani.hello.repository.TagRepository;
 import dev.jonkursani.hello.service.QuoteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -71,6 +72,7 @@ public class QuotePageController {
     @PostMapping("/quotes")
     public String create(@Valid @ModelAttribute("quote") QuoteRequest quote,
                          BindingResult result,
+                         Authentication auth,
                          RedirectAttributes flash) {
 
         // @Valid i tregon qe me aktivizu validimin
@@ -80,9 +82,9 @@ public class QuotePageController {
             return "quote-form";
         }
 
-        service.create(quote);
+        service.create(quote, auth.getName());
 
-        flash.addFlashAttribute("message", "Quote created successfully!");
+        flash.addFlashAttribute("message", "Thënia u shtua!");
 
         return "redirect:/pages/quotes"; // redirect te lista me i pa ndryshimet
     }
@@ -99,6 +101,7 @@ public class QuotePageController {
     public String update(@PathVariable Long id,
                          @Valid @ModelAttribute("quote") QuoteRequest quote,
                          BindingResult result,
+                         Authentication auth,
                          Model model,
                          RedirectAttributes flash) {
 
@@ -107,9 +110,9 @@ public class QuotePageController {
             return "quote-form";
         }
 
-        service.update(id, quote);
+        service.update(id, quote, auth.getName());
 
-        flash.addFlashAttribute("message", "Quote updated successfully!");
+        flash.addFlashAttribute("message", "Thënia u ndryshua!");
 
         return "redirect:/pages/quotes"; // redirect te lista me i pa ndryshimet
     }
@@ -117,7 +120,7 @@ public class QuotePageController {
     @PostMapping("/quotes/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes flash) {
         service.delete(id);
-        flash.addFlashAttribute("message", "Quote deleted successfully!");
+        flash.addFlashAttribute("message", "Thënia u fshi!");
         return "redirect:/pages/quotes";
     }
 }

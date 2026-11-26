@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,6 +15,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity // enable annotation based authorization
 public class SecurityConfig {
 
     @Bean
@@ -22,7 +24,14 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/css/**", "/error", "/login", "/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/pages/quotes", "/quotes/**").permitAll()
+                // 2. fshirja dhe /admin: vetëm ADMIN
+                .requestMatchers(HttpMethod.POST, "/pages/quotes/*/delete").hasRole("ADMIN") // web browser-it
+                .requestMatchers(HttpMethod.DELETE, "/quotes/**").hasRole("ADMIN") // postman
+                .requestMatchers("/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                 .anyRequest().authenticated());
+
+        http.exceptionHandling(ex -> ex.accessDeniedPage("/access-denied"));
+
         // 2. login me faqen tonë; pas login-it, te lista
         http.formLogin(form -> form
                 .loginPage("/login")

@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,14 +34,16 @@ public class QuoteController {
     // POST /quotes {"text":"...","authorId":1,"tagIds":[2,3],"year":1597}
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public QuoteResponse create(@Valid @RequestBody QuoteRequest request) {
-        return service.create(request);
+    public QuoteResponse create(@Valid @RequestBody QuoteRequest request, Authentication auth) {
+        return service.create(request, auth.getName());
     }
 
     // PUT /quotes/1
     @PutMapping("/{id}")
-    public QuoteResponse update(@PathVariable Long id, @Valid @RequestBody QuoteRequest request) {
-        return service.update(id, request);
+    public QuoteResponse update(@PathVariable Long id,
+                                @Valid @RequestBody QuoteRequest request,
+                                Authentication auth) {
+        return service.update(id, request, auth.getName());
     }
 
     // DELETE /quotes/1

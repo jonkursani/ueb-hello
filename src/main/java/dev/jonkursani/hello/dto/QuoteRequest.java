@@ -10,16 +10,16 @@ import java.util.Set;
 
 // Cka hyn brenda: pa id, autori vetem si numer
 public record QuoteRequest(
-        @NotBlank(message = "Quote is required")
-        @Size(min = 5, max = 300, message = "Quote: {min} to {max} character")
+        @NotBlank(message = "Thënia është e detyrueshme")
+        @Size(min = 5, max = 300, message = "Thënia: {min} deri {max} shenja")
         String text,
 
-        @NotNull(message = "Author is required")
+        @NotNull(message = "Autori është i detyrueshëm")
         Long authorId,
 
         Set<Long> tagIds,
 
-        @Min(value = 0, message = "Year cannot be negative")
+        @Min(value = 0, message = "Viti nuk mund të jetë negativ")
         @NotFutureYear
         Integer year) {
 }

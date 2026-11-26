@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="sq" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
@@ -9,16 +9,19 @@
     <!-- Header: brand + main navigation. 'active' marks the current page with aria-current. -->
     <header class="site-header" th:fragment="header(active)">
         <div class="site-header__inner">
-            <a class="brand" th:href="@{/pages/quotes}"><span class="brand__mark">“</span>Quotes</a>
-            <nav class="nav" aria-label="Main">
+            <a class="brand" th:href="@{/pages/quotes}"><span class="brand__mark">“</span>Thëniet</a>
+            <nav class="nav" aria-label="Menyja kryesore">
                 <a th:href="@{/pages/quotes}"
-                   th:attr="aria-current=${active == 'quotes'} ? 'page' : null">Quotes</a>
+                   th:attr="aria-current=${active == 'quotes'} ? 'page' : null">Thëniet</a>
                 <a th:href="@{/pages/quotes/new}"
-                   th:attr="aria-current=${active == 'quote-form'} ? 'page' : null">Add quote</a>
+                   th:attr="aria-current=${active == 'quote-form'} ? 'page' : null">Shto thënie</a>
                 <a th:href="@{/pages/authors}"
-                   th:attr="aria-current=${active == 'authors'} ? 'page' : null">Authors</a>
+                   th:attr="aria-current=${active == 'authors'} ? 'page' : null">Autorët</a>
                 <a th:href="@{/pages/about}"
-                   th:attr="aria-current=${active == 'about'} ? 'page' : null">About us</a>
+                   th:attr="aria-current=${active == 'about'} ? 'page' : null">Rreth nesh</a>
+                <!-- vetëm ADMIN e sheh linkun; faqen e mbron rregulli /admin/** -->
+                <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')"
+                   th:attr="aria-current=${active == 'admin-users'} ? 'page' : null">Përdoruesit</a>
             </nav>
             <!-- sec: vjen nga thymeleaf-extras-springsecurity6 -->
             <span style="display: flex; align-items: center; gap: 8px" sec:authorize="isAuthenticated()">
@@ -31,7 +34,7 @@
 
     <footer class="site-footer" th:fragment="footer">
         <div class="site-footer__inner">
-            <span>&copy; Quotes - Cacttus Education - All rights reserved.</span>
+            <span>&copy; Thëniet - Cacttus Education - Të gjitha të drejtat e rezervuara.</span>
             <span>2026</span>
         </div>
     </footer>

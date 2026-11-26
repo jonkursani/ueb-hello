@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en"
+<html lang="sq"
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: layout(~{::title}, ~{::main}, 'authors')}">
 <head>
-    <title>Authors</title>
+    <title>Autorët</title>
 </head>
 <body>
 <main class="site-main">
     <div class="page-head">
-        <h1 class="page-title">Authors</h1>
+        <h1 class="page-title">Autorët</h1>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
-            <tr><th>Author</th><th class="num">Quotes</th></tr>
+            <tr><th>Autori</th><th class="num">Thënie</th></tr>
             </thead>
             <tbody>
             <!-- nje rresht per autor; quotes vjen me left join fetch, pa select te dyte -->
             <tr th:each="a : ${authors}">
-                <td><a th:href="@{/pages/authors/{id}(id=${a.id})}" th:text="${a.name}">Author</a></td>
-                <td class="num" data-label="Quotes" th:text="${a.quotes.size()}">0</td>
+                <td><a th:href="@{/pages/authors/{id}(id=${a.id})}" th:text="${a.name}">Autori</a></td>
+                <td class="num" data-label="Thënie" th:text="${a.quotes.size()}">0</td>
             </tr>
             </tbody>
         </table>

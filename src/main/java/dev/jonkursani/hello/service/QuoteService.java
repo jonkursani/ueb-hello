@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,9 +40,10 @@ public class QuoteService {
     }
 
     @Transactional
-    public QuoteResponse create(QuoteRequest request) {
+    public QuoteResponse create(QuoteRequest request, String name) {
         // 1. entitet i ri, id e jep databaza
         var quote = new Quote();
+        quote.setCreatedBy(name);
         // 2. fushat nga DTO
         apply(request, quote);
         // 3. ruaje, kthe DTO
@@ -48,13 +51,21 @@ public class QuoteService {
     }
 
     @Transactional
-    public QuoteResponse update(Long id, QuoteRequest request) {
+    public QuoteResponse update(Long id, QuoteRequest request, String username) {
         var quote = load(id);
+
+        // 1. vetëm kush e shkroi mundet me modifiku
+        if (!username.equals(quote.getCreatedBy())) {
+            throw new AccessDeniedException("Thënia është e " + quote.getCreatedBy());
+        }
+
         apply(request, quote);
         // 4. pa save: @Transactional e shkruan ndryshimin
         return QuoteResponse.from(quote);
     }
 
+    // annotation based authorization
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void delete(Long id) {
         quotes.delete(load(id));

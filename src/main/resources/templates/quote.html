@@ -1,36 +1,40 @@
 <!doctype html>
-<html lang="en"
+<html lang="sq"
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: layout(~{::title}, ~{::main}, '')}">
 <head>
-    <title>Quote</title>
+    <title>Thënia</title>
 </head>
 <body>
 <main class="site-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a th:href="@{/pages/quotes}">Quotes</a>
+    <nav class="breadcrumb" aria-label="Navigimi">
+        <a th:href="@{/pages/quotes}">Thëniet</a>
         <span aria-hidden="true">/</span>
         <span th:text="'#' + ${quote.id}">#1</span>
     </nav>
 
     <article class="quote-card" style="max-width: 760px">
         <div class="quote-card__mark" aria-hidden="true">“</div>
-        <blockquote class="quote-card__text" th:text="${quote.text}">Quote text</blockquote>
+        <blockquote class="quote-card__text" th:text="${quote.text}">Teksti i thënies</blockquote>
         <p class="quote-card__author">
             <a th:href="@{/pages/authors/{id}(id=${quote.authorId})}"
                th:text="${quote.authorName}"
-               th:title="'All quotes by ' + ${quote.authorName}">Uvejs</a>
+               th:title="'Të gjitha thëniet nga ' + ${quote.authorName}">Uvejs</a>
         </p>
         <p class="quote-card__meta">
             <span th:if="${quote.year}" th:text="${quote.year}">2023</span>
             <span th:if="${quote.year}" aria-hidden="true">·</span>
             <span th:text="'#' + ${quote.id}">#1</span>
+            <th:block th:if="${quote.createdBy}">
+                <span aria-hidden="true">·</span>
+                <span>Shtuar nga <b th:text="${quote.createdBy}">arta</b></span>
+            </th:block>
         </p>
         <div class="quote-card__actions">
             <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes}">
-                <svg th:replace="~{fragments :: icon('back')}"></svg>Back to Quotes
+                <svg th:replace="~{fragments :: icon('back')}"></svg>Kthehu te thëniet
             </a>
-            <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${quote.id})}">Edit</a>
+            <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${quote.id})}">Ndrysho</a>
         </div>
     </article>
 </main>

@@ -43,11 +43,11 @@ public class SeedData implements CommandLineRunner {
         }
 
         // 4. përdoruesit: secili veç, nëse s'ekziston
-        addUser("arta", "arta123");
-        addUser("besi", "besi123");
+        addUser("arta", "arta123", "USER");
+        addUser("besi", "besi123", "ADMIN");
     }
 
-    private void addUser(String username, String password) {
+    private void addUser(String username, String password, String role) {
         // kontrolli për secilin, jo për tabelën
         if (users.existsByUsername(username)) {
             return;
@@ -63,7 +63,8 @@ public class SeedData implements CommandLineRunner {
         var user = AppUser.builder()
                 .username(username)
                 .password(encoder.encode(password))
-                .role("USER")
+                // "ADMIN", jo "ROLE_ADMIN": .roles(...) e shton prefiksin
+                .role(role)
                 .build();
 
         users.save(user);

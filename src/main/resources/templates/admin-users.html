@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sq"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main}, 'admin-users')}">
+<head>
+    <title>Përdoruesit</title>
+</head>
+<body>
+<main class="site-main">
+    <div class="page-head">
+        <h1 class="page-title">Përdoruesit</h1>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+            <tr><th>Emri</th><th>Roli</th></tr>
+            </thead>
+            <tbody>
+            <!-- UserResponse: vetëm emri dhe roli, pa hash -->
+            <tr th:each="u : ${users}">
+                <td th:text="${u.username}">arta</td>
+                <td data-label="Roli" th:text="${u.role}">USER</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="sq"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::title}, ~{::main}, '')}">
+<head>
+    <title>Qasja u refuzua</title>
+</head>
+<body>
+<main class="site-main">
+    <div class="error-page">
+        <div class="error-page__code">403</div>
+        <h1>Nuk keni leje për këtë veprim</h1>
+        <p>
+            Jeni të kyçur si <b sec:authentication="name">arta</b>, por ky veprim nuk ju lejohet.
+        </p>
+        <a class="btn btn--primary" th:href="@{/pages/quotes}">
+            <svg th:replace="~{fragments :: icon('back')}"></svg>Kthehu te thëniet
+        </a>
+    </div>
+</main>
+</body>
+</html>

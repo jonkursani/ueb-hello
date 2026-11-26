@@ -22,6 +22,7 @@ public class AppUserDetailsService implements UserDetailsService {
         // 2. AppUser → UserDetails; fjalëkalimin e krahason Spring Security
         return User.withUsername(user.getUsername())
                 .password(user.getPassword())
+                // "USER" -> "ROLE_USER"
                 .roles(user.getRole())
                 .build();
     }

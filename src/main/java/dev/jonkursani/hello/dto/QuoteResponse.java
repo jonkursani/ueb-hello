@@ -10,7 +10,9 @@ import java.util.List;
 // Cka del jashte: autori vetem si id dhe emer, tag-et si tekst
 public record QuoteResponse(Long id, String text, Integer year,
                             Long authorId, String authorName,
-                            List<String> tags) {
+                            List<String> tags,
+                            // username-i i atij që e shtoi; null te thëniet e vjetra
+                            String createdBy) {
     // entiteti -> DTO
     public static QuoteResponse from(Quote quote) {
         // 1. emrat e tag-eve, si tekst
@@ -21,6 +23,6 @@ public record QuoteResponse(Long id, String text, Integer year,
         // 2. autori: id dhe emri, pa listen e tij
         Author author = quote.getAuthor();
         return new QuoteResponse(quote.getId(), quote.getText(), quote.getYear(),
-                author.getId(), author.getName(), tagNames);
+                author.getId(), author.getName(), tagNames, quote.getCreatedBy());
     }
 }

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="sq"
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: layout(~{::title}, ~{::main}, '')}">
 <head>
-    <title>General Error</title>
+    <title>Gabim</title>
 </head>
 <body>
 <main class="site-main">
     <div class="error-page">
-        <div class="error-page__code" th:text="${status} ?: 'Error'">500</div>
-        <h1>General Error</h1>
-        <p>An error occurred while processing your request.</p>
+        <div class="error-page__code" th:text="${status} ?: 'Gabim'">500</div>
+        <h1>Ndodhi një gabim</h1>
+        <p>Diçka shkoi keq gjatë përpunimit të kërkesës suaj.</p>
         <a class="btn btn--primary" th:href="@{/pages/quotes}">
-            <svg th:replace="~{fragments :: icon('back')}"></svg>Go back to the quotes page
+            <svg th:replace="~{fragments :: icon('back')}"></svg>Kthehu te thëniet
         </a>
     </div>
 </main>

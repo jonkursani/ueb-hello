@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = NotFutureYearValidator.class)
 public @interface NotFutureYear {
     // 2. mesazhi kur s'kalon
-    String message() default "Year cannot be in the future";
+    String message() default "Viti nuk mund të jetë në të ardhmen";
     // 3. dy rreshta qe i kerkon Bean Validation
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};

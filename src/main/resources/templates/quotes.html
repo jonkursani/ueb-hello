@@ -1,44 +1,45 @@
 <!doctype html>
-<html lang="en"
+<html lang="sq"
       th:replace="~{layout :: layout(~{::title}, ~{::main}, 'quotes')}"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <title>Quotes</title>
+    <title>Thëniet</title>
 </head>
 <body>
 <main class="site-main">
     <!-- Flash attribute -->
     <div class="flash flash--success" role="status" th:if="${message}">
         <svg th:replace="~{fragments :: icon('check')}"></svg>
-        <span th:text="${message}">Quote saved.</span>
+        <span th:text="${message}">Thënia u ruajt.</span>
     </div>
 
     <div class="page-head">
         <div>
-            <h1 class="page-title">Quotes</h1>
+            <h1 class="page-title">Thëniet</h1>
             <p class="page-sub">
-                <span th:text="${quotes.size()} + (${quotes.size() == 1} ? ' quote' : ' quotes')">0 quotes</span>
-                <span th:if="${param.author}" th:text="' by ' + ${param.author}"></span>
+                <span th:text="${quotes.size()} + ' thënie'">0 thënie</span>
+                <span th:if="${param.author}" th:text="' nga ' + ${param.author}"></span>
             </p>
         </div>
         <a class="btn btn--primary" th:href="@{/pages/quotes/new}">
-            <svg th:replace="~{fragments :: icon('plus')}"></svg>Add quote
+            <svg th:replace="~{fragments :: icon('plus')}"></svg>Shto thënie
         </a>
     </div>
 
     <!-- Filtri: GET /pages/quotes?author=... -->
     <form class="filter-bar filter-bar--single" role="search" method="get" th:action="@{/pages/quotes}">
         <div class="field">
-            <label class="field__label" for="author">Author</label>
+            <label class="field__label" for="author">Autori</label>
             <div class="search">
                 <span class="search__icon"><svg th:replace="~{fragments :: icon('search')}"></svg></span>
-                <input class="input" id="author" name="author" placeholder="e.g. Uvejs"
+                <input class="input" id="author" name="author" placeholder="p.sh. Uvejs"
                        th:value="${param.author}" autocomplete="off">
             </div>
         </div>
         <div class="filter-bar__actions">
-            <button class="btn btn--primary" type="submit">Search</button>
-            <a class="btn btn--secondary" th:href="@{/pages/quotes}">Clear</a>
+            <button class="btn btn--primary" type="submit">Kërko</button>
+            <a class="btn btn--secondary" th:href="@{/pages/quotes}">Pastro</a>
         </div>
     </form>
 
@@ -46,15 +47,15 @@
     <div class="empty-state" th:if="${quotes.isEmpty()}">
         <div class="empty-state__mark" aria-hidden="true">“</div>
         <th:block th:if="${param.author}">
-            <h2>No results</h2>
-            <p th:text="'No quotes match the author “' + ${param.author} + '”.'">No quotes match.</p>
-            <a class="btn btn--secondary" th:href="@{/pages/quotes}">Clear filter</a>
+            <h2>Asnjë rezultat</h2>
+            <p th:text="'Asnjë thënie nga autori “' + ${param.author} + '”.'">Asnjë thënie.</p>
+            <a class="btn btn--secondary" th:href="@{/pages/quotes}">Pastro filtrin</a>
         </th:block>
         <th:block th:unless="${param.author}">
-            <h2>No quotes found.</h2>
-            <p>Save the first quote that made you stop while reading.</p>
+            <h2>Ende asnjë thënie.</h2>
+            <p>Ruani thënien e parë që ju ndali gjatë leximit.</p>
             <a class="btn btn--primary" th:href="@{/pages/quotes/new}">
-                <svg th:replace="~{fragments :: icon('plus')}"></svg>Add quote
+                <svg th:replace="~{fragments :: icon('plus')}"></svg>Shto thënie
             </a>
         </th:block>
     </div>
@@ -63,40 +64,42 @@
         <table class="table">
             <thead>
             <tr>
-                <th>Quote</th>
-                <th style="width: 200px">Author</th>
-                <th class="num" style="width: 100px">Year</th>
-                <th class="col-actions"><span class="sr-only">Actions</span></th>
+                <th>Thënia</th>
+                <th style="width: 200px">Autori</th>
+                <th class="num" style="width: 100px">Viti</th>
+                <th class="col-actions"><span class="sr-only">Veprimet</span></th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="q : ${quotes}">
                 <td>
                     <div class="cell-quote">
-                        <a th:href="@{/pages/quotes/{id}(id=${q.id})}" th:text="${q.text}">Quote text</a>
+                        <a th:href="@{/pages/quotes/{id}(id=${q.id})}" th:text="${q.text}">Teksti i thënies</a>
                     </div>
                     <div class="cell-meta">
                         <span th:text="'#' + ${q.id}">#1</span>
                         <span th:each="t : ${q.tags}" th:text="|#${t} |">#tag</span>
+                        <!-- kush e shtoi: vjen nga session-i, jo nga forma -->
+                        <span th:if="${q.createdBy}">· Shtuar nga <b th:text="${q.createdBy}">arta</b></span>
                     </div>
                 </td>
-                <td data-label="Author">
+                <td data-label="Autori">
                     <a th:href="@{/pages/authors/{id}(id=${q.authorId})}" th:text="${q.authorName}">Uvejs</a>
                 </td>
-                <td data-label="Year" class="num muted" th:text="${q.year} ?: '—'">2023</td>
+                <td data-label="Viti" class="num muted" th:text="${q.year} ?: '—'">2023</td>
                 <td class="col-actions">
                     <div class="row-actions">
-                        <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${q.id})}">Edit</a>
+                        <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${q.id})}">Ndrysho</a>
                         <!-- Konfirmimi i fshirjes pa JavaScript: <details> e hap panelin me POST formen -->
-                        <details class="confirm">
-                            <summary class="btn btn--danger btn--sm">Delete</summary>
+                        <details class="confirm" sec:authorize="hasRole('ADMIN')">
+                            <summary class="btn btn--danger btn--sm">Fshije</summary>
                             <div class="confirm__panel">
-                                <p><b>Delete this quote?</b>This cannot be undone.</p>
+                                <p><b>Ta fshij këtë thënie?</b>Ky veprim nuk kthehet mbrapa.</p>
                                 <div class="confirm__actions">
                                     <button class="btn btn--secondary btn--sm" type="button"
-                                            onclick="this.closest('details').open = false">Cancel</button>
+                                            onclick="this.closest('details').open = false">Anulo</button>
                                     <form th:action="@{/pages/quotes/{id}/delete(id=${q.id})}" method="post">
-                                        <button class="btn btn--danger btn--sm" type="submit">Yes, delete</button>
+                                        <button class="btn btn--danger btn--sm" type="submit">Po, fshije</button>
                                     </form>
                                 </div>
                             </div>

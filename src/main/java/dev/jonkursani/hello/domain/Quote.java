@@ -43,6 +43,8 @@ public class Quote {
 
     LocalDateTime createdAt;
 
+    private String createdBy;
+
     //    @NoArgsConstructor
 //    public Quote() {}
 }

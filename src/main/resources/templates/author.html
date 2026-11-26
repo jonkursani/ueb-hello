@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en"
+<html lang="sq"
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout :: layout(~{::title}, ~{::main}, 'authors')}">
 <head>
-    <title th:text="${author.name}">Author</title>
+    <title th:text="${author.name}">Autori</title>
 </head>
 <body>
 <main class="site-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a th:href="@{/pages/authors}">Authors</a>
+    <nav class="breadcrumb" aria-label="Navigimi">
+        <a th:href="@{/pages/authors}">Autorët</a>
         <span aria-hidden="true">/</span>
-        <span th:text="${author.name}">Author</span>
+        <span th:text="${author.name}">Autori</span>
     </nav>
 
     <div class="page-head" style="align-items: center">
@@ -18,13 +18,13 @@
             <span class="monogram" aria-hidden="true"
                   th:text="${#strings.isEmpty(author.name)} ? '?' : ${#strings.substring(author.name, 0, 1)}">A</span>
             <div>
-                <h1 class="page-title" th:text="${author.name}">Author</h1>
-                <div class="meta-list"><span><b th:text="${author.quotes.size()}">0</b> quotes</span></div>
+                <h1 class="page-title" th:text="${author.name}">Autori</h1>
+                <div class="meta-list"><span><b th:text="${author.quotes.size()}">0</b> thënie</span></div>
             </div>
         </div>
     </div>
 
-    <h2 class="section-title" style="margin: 32px 0 16px">Quotes by this author</h2>
+    <h2 class="section-title" style="margin: 32px 0 16px">Thëniet e këtij autori</h2>
 
     <!-- author.quotes: lista me mappedBy, ngarkohet kur template-i e prek -->
     <div class="card-grid" th:unless="${author.quotes.isEmpty()}">
@@ -32,25 +32,25 @@
             <span class="quote-card__mark" aria-hidden="true">“</span>
             <blockquote class="quote-card__text">
                 <a th:href="@{/pages/quotes/{id}(id=${q.id})}" th:text="${q.text}"
-                   style="color: inherit; text-decoration: none">Quote</a>
+                   style="color: inherit; text-decoration: none">Thënia</a>
             </blockquote>
             <figcaption th:if="${q.year != null}">
-                <div class="quote-card__meta"><span th:text="'Year ' + ${q.year}">Year</span></div>
+                <div class="quote-card__meta"><span th:text="'Viti ' + ${q.year}">Viti</span></div>
             </figcaption>
             <div class="quote-card__actions">
-                <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${q.id})}">Edit</a>
+                <a class="btn btn--secondary btn--sm" th:href="@{/pages/quotes/{id}/edit(id=${q.id})}">Ndrysho</a>
             </div>
         </figure>
     </div>
 
     <div class="empty-state" th:if="${author.quotes.isEmpty()}">
         <div class="empty-state__mark" aria-hidden="true">“</div>
-        <h2 th:text="${author.name} + ' has no quotes yet'">Author has no quotes yet</h2>
-        <p>Be the first to save a quote by this author.</p>
-        <a class="btn btn--primary" th:href="@{/pages/quotes/new}">Add quote</a>
+        <h2 th:text="${author.name} + ' ende nuk ka thënie'">Autori ende nuk ka thënie</h2>
+        <p>Bëhuni të parët që ruani një thënie të këtij autori.</p>
+        <a class="btn btn--primary" th:href="@{/pages/quotes/new}">Shto thënie</a>
     </div>
 
-    <p style="margin-top: 24px"><a th:href="@{/pages/authors}">← Back to all authors</a></p>
+    <p style="margin-top: 24px"><a th:href="@{/pages/authors}">← Kthehu te të gjithë autorët</a></p>
 </main>
 </body>
 </html>
